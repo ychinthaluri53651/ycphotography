@@ -15,6 +15,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# the main site's pages, and the arangetram site in its own folder
+PAGES = ("*.html", "arangetram/*.html")
 ASSET_REF = re.compile(r'((?:href|src)="[^"]*?(assets/(?:css|js)/[\w.-]+\.(?:css|js)))(?:\?v=[0-9a-f]*)?"')
 
 
@@ -26,14 +28,14 @@ def digest(rel, cache={}):
 
 def stamp():
     changed = []
-    for page in sorted(ROOT.glob("*.html")):
+    for page in sorted(p for pattern in PAGES for p in ROOT.glob(pattern)):
         with page.open(newline="") as f:           # keep the pages' CRLF endings
             text = f.read()
         new = ASSET_REF.sub(lambda m: '%s?v=%s"' % (m.group(1), digest(m.group(2))), text)
         if new != text:
             with page.open("w", newline="") as f:
                 f.write(new)
-            changed.append(page.name)
+            changed.append(str(page.relative_to(ROOT)))
     return changed
 
 
