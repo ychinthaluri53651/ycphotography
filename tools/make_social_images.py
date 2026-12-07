@@ -30,7 +30,6 @@ PAGES = {
     "portfolio": ("assets/img/full/yc-028.webp", 0.47, True),
     "contact": ("assets/img/full/yc-042.webp", 0.38, True),
     "about": ("assets/img/about.webp", 0.80, False),   # a photo of me, not my work
-    "arangetram": ("assets/img/full/yc-091.webp", 0.30, True),
 }
 
 
